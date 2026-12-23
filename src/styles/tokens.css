@@ -1,0 +1,129 @@
+:root {
+  /* DT SOLUTION Official Brand Palette */
+  --navy-950: #040914;
+  --navy-900: #071022;
+  --navy-850: #0c1730;
+  --navy-800: #122142;
+  --navy-700: #1d335c;
+
+  --blue-600: #1557e6;
+  --blue-500: #1d6bff;
+  --blue-400: #4c8eff;
+  --cyan-400: #38bdf8;
+  --cyan-300: #7dd3fc;
+  --amber-500: #f59e0b;
+  --amber-400: #fbbf24;
+  --emerald-500: #10b981;
+
+  /* Neutrals */
+  --white: #ffffff;
+  --slate-50: #f6f8fc;
+  --slate-100: #eef2f9;
+  --slate-200: #dfe6f2;
+  --slate-300: #c5d0e3;
+  --slate-400: #8f9db5;
+  --slate-500: #60708b;
+  --slate-600: #45546e;
+  --slate-700: #2c3a52;
+  --ink: #0b1426;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Shape */
+  --container: 1220px;
+  --header-h: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(11, 20, 38, 0.05), 0 4px 12px rgba(11, 20, 38, 0.04);
+  --shadow-md: 0 12px 32px rgba(11, 20, 38, 0.08), 0 2px 6px rgba(11, 20, 38, 0.04);
+  --shadow-lg: 0 24px 60px rgba(4, 9, 20, 0.22);
+  --shadow-blue: 0 14px 32px rgba(29, 107, 255, 0.28);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

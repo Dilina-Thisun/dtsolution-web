@@ -1,31 +1,64 @@
-import { useState } from 'react'
-import { PRICING } from '../data/pricing.js'
-import { SITE } from '../data/site.js'
+import { ArrowUpRight } from 'lucide-react'
+import PricingPanel from '../components/PricingPanel.jsx'
+import FaqSection from '../components/FaqSection.jsx'
+import { waLink } from '../data/site.js'
 
 export default function Pricing() {
-  const [i, setI] = useState(0)
-  const c = PRICING[i]
   return (
-    <section className="page wide">
-      <h2>Pricing & Packages</h2>
-      <p className="lead">Affordable and professional websites and software systems for every business.</p>
-      <div className="tabs">{PRICING.map((x, k) => <button key={x.key} className={i === k ? 'on' : ''} onClick={() => setI(k)}>{x.key}</button>)}</div>
-      <p className="lead" style={{ marginTop: 0 }}>{c.intro}</p>
-      <div className="grid">
-        {c.plans.map((p) => (
-          <article key={p.n} className={'card plan' + (p.pop ? ' hot' : '')}>
-            {p.pop && <em className="badge">Most Popular</em>}
-            <h3>{p.n}</h3><small>{p.f}</small>
-            <div className="price">{p.p}</div><small>{p.note}</small>
-            <ul>{p.feats.map((f) => <li key={f}>{f}</li>)}</ul>
-            <a className="btn" href={SITE.wa} target="_blank" rel="noreferrer">{p.p.includes('+') ? 'Request a Quote' : 'Get Started'}</a>
-          </article>
-        ))}
-      </div>
-      <h3 style={{ marginTop: '2.5rem' }}>Additional services</h3>
-      <div className="scroll"><table><thead><tr><th>Service</th><th>Price</th></tr></thead>
-        <tbody>{c.extra.map(([s, p]) => <tr key={s}><td>{s}</td><td>{p}</td></tr>)}</tbody></table></div>
-      <p className="lead">Prices shown are starting prices. Final cost depends on the number of modules, custom features and deployment type. Contact us for a free consultation and exact quote.</p>
-    </section>
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <div className="eyebrow">Pricing &amp; Packages</div>
+          <h1>Clear, honest pricing in Sri Lankan Rupees</h1>
+          <p className="lead">
+            Choose a starting package tailored to your goals. Every quote is finalized upfront based on
+            modules, custom features, and deployment type—with zero hidden costs.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <PricingPanel showAddons />
+
+          <p className="lead" style={{ marginTop: '2rem', fontSize: '0.94rem', maxWidth: '760px' }}>
+            Prices shown are starting rates in LKR. Hardware components for IoT builds (sensors, ESP32 boards,
+            GPS/GSM modules, enclosures) are billed transparently at cost. Contact us for a tailored proposal.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--alt">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <div className="eyebrow">FAQ</div>
+            <h2 className="h2">Pricing &amp; delivery questions</h2>
+          </div>
+          <FaqSection />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="cta-band">
+            <div>
+              <h2>Not sure which package fits?</h2>
+              <p>Send us a short message describing your business and we will recommend the most cost-effective setup.</p>
+            </div>
+            <div className="cta-band__actions">
+              <a
+                className="btn btn--amber"
+                href={waLink('Hi DT SOLUTION, please help me choose the right package for my business.')}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get a Free Recommendation
+                <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
