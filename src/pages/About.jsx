@@ -84,7 +84,7 @@ export default function About() {
               <div className="founder-avatar">
                 {!photoMissing ? (
                   <img
-                    src={asset('images/dt.jpeg')}
+                    src={asset('images/dilina.jpg')}
                     alt={SITE.founder}
                     onError={() => setPhotoMissing(true)}
                   />
