@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import WhatsAppFab from './components/WhatsAppFab.jsx'
+import ChatWidget from './components/ChatWidget.jsx'
 import Home from './pages/Home.jsx'
 import Services from './pages/Services.jsx'
 import Projects from './pages/Projects.jsx'
@@ -48,7 +48,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <WhatsAppFab />
+      <ChatWidget />
     </>
   )
 }

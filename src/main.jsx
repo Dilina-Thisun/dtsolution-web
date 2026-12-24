@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './styles/tokens.css'
 import './styles/layout.css'
 import './styles/pages.css'
+import './styles/chat.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
