@@ -1,13 +1,16 @@
-import { SITE, FAQS, waLink } from '../data/site.js'
+import { SITE, FAQS, TECH_STACK, waLink } from '../data/site.js'
 import { SERVICES } from '../data/services.js'
 import { PROJECTS } from '../data/projects.js'
 import { PRICING } from '../data/pricing.js'
 
 export const QUICK_REPLIES = [
+  'About DT Solution',
+  'Who is the founder?',
+  'Working hours',
+  'Location',
   'Website pricing',
   'POS & billing',
   'View projects',
-  'IoT solutions',
   'Get a quote',
 ]
 
@@ -36,10 +39,93 @@ export function getLocalReply(rawInput) {
     text.length < 30
   ) {
     return {
-      text: `Hi! Welcome to **${SITE.name}** — *${SITE.tagline}*. I can help with website packages, POS & management systems, IoT builds, past projects, or getting a quote. What are you looking to build?`,
+      text: `Hi! Welcome to **${SITE.name}** — *${SITE.tagline}*. Ask me about our IT company, founder, working hours, location, services, projects, or LKR pricing.`,
       links: [
+        { label: 'About Us', to: '/about' },
         { label: 'View Pricing', to: '/pricing' },
+      ],
+    }
+  }
+
+  // Working hours / opening times (checked before general timeline)
+  if (
+    matchesAny(text, [
+      'working hour', 'working time', 'open time', 'opening hour', 'opening time',
+      'closing time', 'close time', 'office hour', 'business hour', 'open now',
+      'are you open', 'when are you open', 'what time', 'sunday', 'saturday',
+      'weekday', 'weekend', 'hours', 'schedule', 'welawa', 'arala', 'wahala',
+    ])
+  ) {
+    return {
+      text: `**${SITE.name} — Working Hours:**\n• ${SITE.hours}\n• **WhatsApp:** ${SITE.phone} *(fastest way to confirm today's availability or schedule a call / visit)*\n• **Service Area:** ${SITE.serviceArea}`,
+      links: [
+        { label: 'Ask on WhatsApp', href: waLink('Hi DT SOLUTION, what are your working hours and when can we discuss a project?') },
+        { label: 'Contact Page', to: '/contact' },
+      ],
+    }
+  }
+
+  // Location / address / Google Maps / directions
+  if (
+    matchesAny(text, [
+      'location', 'address', 'where are you', 'where is', 'directions', 'google map',
+      'map', 'office', 'visit', 'weliweriya', 'gampaha', 'sri lanka', 'koheda',
+      'thiyenne', 'located', 'place',
+    ])
+  ) {
+    return {
+      text: `**${SITE.name} Location:**\n• **Base:** ${SITE.place}\n• **Service Area:** ${SITE.serviceArea}\n• **Phone / WhatsApp:** ${SITE.phone}\n\nYou can also view our area on Google Maps or message us before visiting.`,
+      links: [
+        { label: 'Open Google Maps', href: SITE.mapUrl },
+        { label: 'Contact Page', to: '/contact' },
+      ],
+    }
+  }
+
+  // Founder / owner / Dilina
+  if (
+    matchesAny(text, [
+      'founder', 'owner', 'ceo', 'dilina', 'adikari', 'thisun', 'who started',
+      'who owns', 'who runs', 'who made', 'who built', 'who is behind',
+      'kawda', 'ayithi', 'boss', 'lead engineer', 'team',
+    ])
+  ) {
+    return {
+      text: `**${SITE.name}** was founded by **${SITE.founder}** (*${SITE.founderRole}*), based in **${SITE.shortPlace}**.\n\nWe work directly with clients from planning and UI design through development, deployment, staff training, and ongoing support.`,
+      links: [
+        { label: 'About Us', to: '/about' },
+        { label: 'WhatsApp Us', href: waLink('Hi Dilina, I found DT SOLUTION on your website and would like to talk about a project.') },
+      ],
+    }
+  }
+
+  // About the IT company / overview / mission / tech stack
+  if (
+    matchesAny(text, [
+      'about dt', 'about your company', 'about the company', 'about company',
+      'dt solution', 'dtsolution', 'your company', 'this company', 'it company',
+      'what is dt', 'tell me about', 'about us', 'who are you', 'company info',
+      'company details', 'mission', 'why choose', 'about',
+    ])
+  ) {
+    return {
+      text: `**${SITE.name}** — *${SITE.tagline}*\n\n${SITE.shortDesc}\n• **Founder:** ${SITE.founder}\n• **Location:** ${SITE.place}\n• **Phone / WhatsApp:** ${SITE.phone}\n• **Email:** ${SITE.email}\n\nWe serve ${SITE.serviceArea.toLowerCase()}.`,
+      links: [
+        { label: 'Read Our Story', to: '/about' },
+        { label: 'View Services', to: '/services' },
         { label: 'Our Work', to: '/projects' },
+      ],
+    }
+  }
+
+  // Tech stack
+  if (matchesAny(text, ['tech stack', 'technology', 'technologies', 'framework', 'react', 'laravel', 'flutter', 'node'])) {
+    const stackLines = TECH_STACK.map((g) => `• **${g.group}:** ${g.items.join(', ')}`).join('\n')
+    return {
+      text: `Technologies we engineer with at **${SITE.name}**:\n${stackLines}`,
+      links: [
+        { label: 'About & Stack', to: '/about' },
+        { label: 'View Work', to: '/projects' },
       ],
     }
   }
@@ -47,18 +133,29 @@ export function getLocalReply(rawInput) {
   // Contact / Quote / Start project
   if (
     matchesAny(text, [
-      'contact', 'call', 'phone', 'number', 'whatsapp', 'email', 'address',
-      'location', 'where', 'weliweriya', 'gampaha', 'quote', 'start', 'hire',
-      'talk', 'meet', 'book', 'consult', 'inquiry',
+      'contact', 'call', 'phone', 'number', 'whatsapp', 'email', 'social',
+      'facebook', 'instagram', 'quote', 'start', 'hire', 'talk', 'meet',
+      'book', 'consult', 'inquiry',
     ])
   ) {
     return {
-      text: `You can reach **${SITE.name}** directly:\n• **Phone / WhatsApp:** ${SITE.phone}\n• **Email:** ${SITE.email}\n• **Location:** ${SITE.place}\n\nSend us your requirements on WhatsApp for the fastest quote!`,
+      text: `You can reach **${SITE.name}** directly:\n• **Phone / WhatsApp:** ${SITE.phone}\n• **Email:** ${SITE.email}\n• **Location:** ${SITE.place}\n• **Hours:** ${SITE.hours}`,
       links: [
         { label: 'WhatsApp Us', href: waLink('Hi DT SOLUTION, I would like a quote for my project.') },
         { label: 'Contact Page', to: '/contact' },
       ],
     }
+  }
+
+  // Offline / Delivery Timeline / Support (checked before broad category keywords like "website")
+  if (matchesAny(text, ['offline', 'internet', 'backup'])) {
+    return { text: FAQS[0].a, links: [{ label: 'See POS Plans', to: '/pricing' }] }
+  }
+  if (matchesAny(text, ['how long', 'duration', 'deadline', 'timeline', 'delivery time', 'days', 'week', 'weeks'])) {
+    return { text: FAQS[1].a, links: [{ label: 'Get Timeline Quote', href: waLink('Hi DT SOLUTION, how long would my project take?') }] }
+  }
+  if (matchesAny(text, ['support', 'training', 'warranty', 'maintenance', 'install'])) {
+    return { text: FAQS[3].a, links: [{ label: 'View Add-ons', to: '/pricing' }] }
   }
 
   // Specific pricing categories
@@ -113,17 +210,6 @@ export function getLocalReply(rawInput) {
     }
   }
 
-  // Offline / Hosting / Timeline / Support
-  if (matchesAny(text, ['offline', 'internet', 'backup'])) {
-    return { text: FAQS[0].a, links: [{ label: 'See POS Plans', to: '/pricing' }] }
-  }
-  if (matchesAny(text, ['time', 'long', 'days', 'week', 'deadline', 'duration', 'fast', 'timeline'])) {
-    return { text: FAQS[1].a, links: [{ label: 'Get Timeline Quote', href: waLink('Hi DT SOLUTION, how long would my project take?') }] }
-  }
-  if (matchesAny(text, ['support', 'training', 'warranty', 'maintenance', 'install'])) {
-    return { text: FAQS[3].a, links: [{ label: 'View Add-ons', to: '/pricing' }] }
-  }
-
   // Projects / portfolio
   if (matchesAny(text, ['project', 'work', 'portfolio', 'example', 'sample', 'demo', 'built', 'case study'])) {
     const names = PROJECTS.map((p) => `• **${p.title}** (${p.category})`).join('\n')
@@ -147,19 +233,12 @@ export function getLocalReply(rawInput) {
     }
   }
 
-  // About / Founder
-  if (matchesAny(text, ['about', 'founder', 'owner', 'who', 'dilina', 'team', 'company'])) {
-    return {
-      text: `**${SITE.name}** was founded by **${SITE.founder}** in **${SITE.shortPlace}**. We build tailored websites, POS & billing software, custom management systems, mobile apps, and IoT solutions for Sri Lankan businesses.`,
-      links: [{ label: 'About Us', to: '/about' }],
-    }
-  }
-
   // Default helpful fallback
   return {
-    text: `I'm not sure I caught all the details on that one, but I can help with **pricing, services, projects, timelines, or IoT/software systems**. For custom questions, our team replies fastest on WhatsApp (${SITE.phone}).`,
+    text: `I can help with anything about **${SITE.name}** — our company, founder, working hours, location, services, projects, LKR pricing, or timelines. For custom questions, message us on WhatsApp (${SITE.phone}).`,
     links: [
       { label: 'Chat on WhatsApp', href: waLink(`Hi DT SOLUTION, I have a question: ${rawInput}`) },
+      { label: 'About Us', to: '/about' },
       { label: 'View Services', to: '/services' },
     ],
   }

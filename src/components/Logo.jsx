@@ -1,7 +1,8 @@
 export default function Logo({ variant = 'light', showTagline = false }) {
   const isLight = variant === 'light'
-  const dFill = isLight ? '#FFFFFF' : '#0B1426'
-  const tFill = isLight ? '#38BDF8' : '#1D6BFF'
+  // Always keep D white and T bright blue inside the dark navy mark for crisp contrast on scroll
+  const dFill = '#FFFFFF'
+  const tFill = isLight ? '#38BDF8' : '#4C8EFF'
 
   return (
     <span className="brand">

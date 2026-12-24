@@ -10,10 +10,13 @@ export const SITE = {
   emailHref: 'mailto:dilinathisun@gmail.com',
   place: 'Weliweriya, Gampaha District, Sri Lanka',
   shortPlace: 'Weliweriya, Sri Lanka',
+  serviceArea: 'Island-wide across Sri Lanka & remote international clients',
+  hours: 'Please message us on WhatsApp to confirm current hours or book an appointment',
   founder: 'Dilina Thisun Adikari',
   founderRole: 'Founder & Lead Software Engineer',
   fb: 'https://web.facebook.com/profile.php?id=61591650398715',
   ig: 'https://www.instagram.com/dtsolution.lk',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Weliweriya,Sri+Lanka',
   mapEmbedUrl: 'https://maps.google.com/maps?q=Weliweriya,Sri%20Lanka&t=&z=13&ie=UTF8&iwloc=&output=embed',
 }
 
